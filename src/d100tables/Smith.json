@@ -1,76 +1,76 @@
 [
   {
-    "bonus": "GP Die +1 & 10gp.",
+    "bonus": "GP Die +1 & +10 gp.",
     "roll": {
       "min": 1,
       "max": 20
     }
   },
   {
-    "bonus": "Gain ADV on the next smithing check you make.",
+    "bonus": "Make a smithing check.",
     "roll": {
       "min": 21,
       "max": 40
     }
   },
   {
-    "bonus": "You are offered an Uncommon metal for 200gp.",
+    "bonus": "Send out an Uncommon mining team for 200gp.",
     "roll": {
       "min": 41,
       "max": 55
     }
   },
   {
-    "bonus": "Increase your Wage progression by +1.",
+    "bonus": "Increase your Wage Progress by 1.",
     "roll": {
       "min": 56,
       "max": 70
     }
   },
   {
-    "bonus": "You are offered a Rare metal for 300gp.",
+    "bonus": "Send out a Rare mining team for 350gp.",
     "roll": {
       "min": 71,
       "max": 85
     }
   },
   {
-    "bonus": "You can immediately make one Smithing check.",
+    "bonus": "Make a smithing check with advantage.",
     "roll": {
       "min": 86,
       "max": 95
     }
   },
   {
-    "bonus": "Learn Forging Conditions or Uses without a check.",
+    "bonus": "Learn Forging Conditions, Alloyability, or Uses without a check.",
     "roll": {
       "min": 96,
       "max": 105
     }
   },
   {
-    "bonus": "GP Die +3 and +30gp.",
+    "bonus": "GP Die +3 & +30 gp.",
     "roll": {
       "min": 106,
       "max": 115
     }
   },
   {
-    "bonus": "You are offered a Very Rare metal for 450gp.",
+    "bonus": "Send out a Very Rare mining team for 500gp.",
     "roll": {
       "min": 116,
       "max": 125
     }
   },
   {
-    "bonus": "Increase your Wage progression by +2.",
+    "bonus": "Increase your Wage Progress by 2.",
     "roll": {
       "min": 126,
       "max": 135
     }
   },
   {
-    "bonus": "You are offered a Legendary metal for 750gp.",
+    "bonus": "Offer Legendary Metal (750gp).",
     "roll": {
       "min": 136,
       "max": 300
