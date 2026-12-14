@@ -7,6 +7,15 @@ const commandData: CommandData = {
   description: 'Pauses weekly tasks',
   category: 'utility',
   requiredRole: Roles.GM,
+  options: [
+    {
+      name: 'weeks',
+      type: 'integer',
+      description: 'Number of weekly updates to skip (leave blank to pause until unpaused)',
+      minValue: 1,
+      maxValue: 52,
+    },
+  ],
 };
 
 async function execute(interaction: ChatInputCommandInteraction) {
@@ -18,16 +27,19 @@ async function execute(interaction: ChatInputCommandInteraction) {
     });
     throw new Error('LastWeeklyRunTime record not found.');
   }
-  if (lastRun.dataValues.paused) {
+  const weeks = interaction.options.getInteger('weeks');
+  const { paused, pausedWeeks } = lastRun.dataValues;
+  // Giving a number of weeks while already paused replaces the current duration
+  if (paused && weeks === null) {
     await interaction.reply({
-      content: 'Weekly tasks are already paused.',
+      content: `Weekly tasks are already paused${pausedWeeks ? ` (weekly updates left to skip: ${pausedWeeks})` : ''}.`,
       flags: MessageFlags.Ephemeral,
     });
     return;
   }
-  await LastWeeklyRunTime.update({ paused: true }, { where: { id: lastRun.dataValues.id } });
+  await LastWeeklyRunTime.update({ paused: true, pausedWeeks: weeks }, { where: { id: lastRun.dataValues.id } });
   await interaction.reply({
-    content: 'Weekly tasks have been paused.',
+    content: `Weekly tasks have been paused${weeks ? ` for ${weeks} week${weeks === 1 ? '' : 's'}` : ''}.`,
   });
 }
 

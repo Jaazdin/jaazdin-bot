@@ -17,6 +17,20 @@ LastWeeklyRunTime.init(
       allowNull: false,
       defaultValue: false,
     },
+    // Scheduled runs left to skip before unpausing. Null means paused until manually unpaused
+    pausedWeeks: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
+    boatsPaused: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    boatsPausedWeeks: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
   },
   {
     sequelize: db,

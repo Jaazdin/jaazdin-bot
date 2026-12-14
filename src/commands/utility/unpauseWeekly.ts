@@ -25,7 +25,7 @@ async function execute(interaction: ChatInputCommandInteraction) {
     });
     return;
   }
-  await LastWeeklyRunTime.update({ paused: false }, { where: { id: lastRun.dataValues.id } });
+  await LastWeeklyRunTime.update({ paused: false, pausedWeeks: null }, { where: { id: lastRun.dataValues.id } });
   await interaction.reply({
     content: 'Weekly tasks have been unpaused.',
   });

@@ -79,6 +79,28 @@ export async function executeWeeklyTasks(skipUpdate: boolean = false) {
   }
 }
 
+/**
+ * Count a scheduled run against any timed pauses, unpausing those that have run out.
+ * Only scheduled runs count, so manually triggering or reposting weeklies doesn't shorten a pause.
+ */
+function advancePauses(lastRun: LastWeeklyRunTime) {
+  const { paused, pausedWeeks, boatsPaused, boatsPausedWeeks } = lastRun.dataValues;
+  const changes: Record<string, boolean | number | null> = {};
+
+  if (paused && pausedWeeks !== null) {
+    const weeksLeft = pausedWeeks - 1;
+    changes.paused = weeksLeft > 0;
+    changes.pausedWeeks = weeksLeft > 0 ? weeksLeft : null;
+  }
+  if (boatsPaused && boatsPausedWeeks !== null) {
+    const weeksLeft = boatsPausedWeeks - 1;
+    changes.boatsPaused = weeksLeft > 0;
+    changes.boatsPausedWeeks = weeksLeft > 0 ? weeksLeft : null;
+  }
+
+  return changes;
+}
+
 async function checkAndRunMissedWeeklyTasks() {
   const now = new Date();
 
@@ -105,7 +127,10 @@ async function checkAndRunMissedWeeklyTasks() {
         `Weekly tasks missed (last run: ${lastRunDate.toISOString()}, last scheduled: ${lastScheduled.toISOString()}). Running now.`
       );
       await executeWeeklyTasks();
-      await LastWeeklyRunTime.update({ value: now }, { where: { id: lastRun.getDataValue('id') }, silent: true });
+      await LastWeeklyRunTime.update(
+        { value: now, ...advancePauses(lastRun) },
+        { where: { id: lastRun.getDataValue('id') }, silent: true }
+      );
     } else {
       console.log('Weekly tasks are up to date.');
     }
@@ -129,7 +154,10 @@ export default function setupWeeklyTasks() {
       if (!lastRun) {
         await LastWeeklyRunTime.create({ value: now }, { silent: true });
       } else {
-        await LastWeeklyRunTime.update({ value: now }, { where: { id: lastRun.getDataValue('id') }, silent: true });
+        await LastWeeklyRunTime.update(
+          { value: now, ...advancePauses(lastRun) },
+          { where: { id: lastRun.getDataValue('id') }, silent: true }
+        );
       }
     },
     null,

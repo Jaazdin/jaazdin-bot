@@ -1,9 +1,19 @@
 import { Op } from 'sequelize';
 import { Boat, Shipment } from '~/db/models/Boat';
+import { LastWeeklyRunTime } from '~/db/models/LastWeeklyRunTime';
 // Import helper functions from boatHelpers
 import { buildBoatPostEmbeds, generateShipmentItems, getBoatChannel } from '~/helpers';
 
+async function boatsArePaused() {
+  const lastRun = await LastWeeklyRunTime.findOne();
+  return lastRun?.getDataValue('boatsPaused') ?? false;
+}
+
 async function update() {
+  if (await boatsArePaused()) {
+    console.log('Boats are currently paused. Skipping update.');
+    return;
+  }
   // 1. Advance all running boats by 1 week
   await Boat.update(
     {
@@ -65,6 +75,7 @@ async function update() {
 }
 
 async function post() {
+  if (await boatsArePaused()) return;
   const channel = await getBoatChannel();
   if (!channel) return;
 
